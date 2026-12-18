@@ -28,8 +28,8 @@ const (
 	tnProvisionURL = "http://127.0.0.1:7778/api/account/provision"
 
 	// Canonical server-side pricing for HYPERNEXUS_PROFESSIONAL_LICENSE (Gate 2).
-	HyperNexusTrialFeeCents    int64 = 199   // $1.99 one-time per team today
-	HyperNexusSeatMonthlyCents int64 = 500   // $5.00/seat/month recurring from day 15
+	HyperNexusTrialFeeCents    int64 = 100   // $1.00 one-time per team today
+	HyperNexusSeatMonthlyCents int64 = 5000   // $50.00/seat/month recurring from day 15
 	HyperNexusFoundingFeeCents int64 = 20000 // $200.00 optional one-time founding lock (12 months)
 	HyperNexusTrialDays        int64 = 14    // 14-day trial before recurring seat billing begins
 	HyperNexusMinSeats         int   = 1
@@ -307,7 +307,7 @@ func ClampHyperNexusTrialSeats(seats int) int {
 // subscription session parameters for HYPERNEXUS_PROFESSIONAL_LICENSE:
 //   - Line Item 1: $1.99 one-time per-team 14-day trial fee (charged today, non-adjustable)
 //   - Line Item 2: $5.00/seat/month recurring subscription (TrialPeriodDays=14, seats clamped 1..5)
-//   - Line Item 3 (optional): $200.00 one-time Founding Team Rate Lock (locks $5/seat/month for 12 months)
+//   - Line Item 3 (optional): $200.00 one-time Founding Team Rate Lock (locks $50/seat/month for 12 months)
 func BuildHyperNexusTrialSessionParams(companyID int64, seats int, founding bool, customerEmail, successURL, cancelURL string) (*stripe.CheckoutSessionParams, int) {
 	clampedSeats := ClampHyperNexusTrialSeats(seats)
 	if strings.TrimSpace(successURL) == "" {
@@ -365,7 +365,7 @@ func BuildHyperNexusTrialSessionParams(companyID int64, seats int, founding bool
 				},
 				ProductData: &stripe.CheckoutSessionLineItemPriceDataProductDataParams{
 					Name:        stripe.String("HyperNexus Professional License"),
-					Description: stripe.String("$5/seat/month starting day 15 after 14-day trial"),
+					Description: stripe.String("$50/seat/month starting day 15 after 14-day trial"),
 				},
 			},
 			Quantity: stripe.Int64(int64(clampedSeats)),
@@ -384,7 +384,7 @@ func BuildHyperNexusTrialSessionParams(companyID int64, seats int, founding bool
 				UnitAmount: stripe.Int64(HyperNexusFoundingFeeCents),
 				ProductData: &stripe.CheckoutSessionLineItemPriceDataProductDataParams{
 					Name:        stripe.String("HyperNexus Founding Team Rate Lock"),
-					Description: stripe.String("One-time, non-refundable fee — locks $5/seat/month for 12 months"),
+					Description: stripe.String("One-time, non-refundable fee — locks $50/seat/month for 12 months"),
 				},
 			},
 			Quantity: stripe.Int64(1),
