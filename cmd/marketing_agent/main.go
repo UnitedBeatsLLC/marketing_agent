@@ -5,6 +5,7 @@ import (
 	"flag"
 	"fmt"
 	"log/slog"
+	"gitlab.com/robertpelloni/marketing_agent/internal/logging"
 	"net/http"
 	"os"
 	"os/signal"
@@ -38,6 +39,7 @@ import (
 var version = "dev"
 
 func main() {
+	logging.Init("json", "warn") // ops 2026-12-17: the web.Server ListenAndServe Init call site never executes in this flow; set the level at entry so cadence INFO stops flooding the journal
 	reconcile := flag.Bool("reconcile", false, "Run branch reconciliation and exit")
 	inventory := flag.Bool("inventory", false, "Generate submodule inventory and exit")
 	flag.Parse()
