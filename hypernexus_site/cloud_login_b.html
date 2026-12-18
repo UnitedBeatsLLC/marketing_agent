@@ -557,7 +557,7 @@
               text-decoration: none;
               border-radius: 6px;
             "
-            >Get Started — <span id="price-label">$1.99/mo</span> →</a
+            >Get Started — <span id="price-label">$50/mo</span> →</a
           >
         </div>
       </div>
@@ -641,7 +641,7 @@
             body: JSON.stringify({
               tier: "HYPERNEXUS_PROFESSIONAL_LICENSE",
               seats: 1,
-              price_amount: window.__price_amount || 500,
+              price_amount: window.__price_amount || 5000,
               interval: window.__pricing_plan === "yearly" ? "year" : "month",
               success_url: "https://hypernexus.site/success.html",
               cancel_url: "https://cloud.hypernexus.site/",
@@ -665,18 +665,18 @@
       // Monthly/Yearly pricing toggle
       var __pricing_plan = localStorage.getItem("pricing_plan") || "monthly";
       window.__pricing_plan = __pricing_plan;
-      window.__price_amount = __pricing_plan === "yearly" ? 1999 : 199;
+      window.__price_amount = __pricing_plan === "yearly" ? 50000 : 5000;
 
       function switchPlan(plan) {
         var isYearly = plan === "yearly";
 
         window.__pricing_plan = plan;
-        window.__price_amount = isYearly ? 1999 : 199;
+        window.__price_amount = isYearly ? 50000 : 5000;
         localStorage.setItem("pricing_plan", plan);
 
         var priceLabel = document.getElementById("price-label");
         if (priceLabel)
-          priceLabel.textContent = isYearly ? "$19.99/yr" : "$1.99/mo";
+          priceLabel.textContent = isYearly ? "$500/yr" : "$50/mo";
 
         // Update tab styles using CSS variables (not computed values)
         var tabM = document.getElementById("tab-monthly");

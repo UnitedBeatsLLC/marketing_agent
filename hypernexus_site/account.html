@@ -239,7 +239,7 @@
         <div class="info-grid">
           <div class="info-item">
             <div class="label">Plan</div>
-            <div class="value">Professional — $1.99 first month, then $5/seat/month</div>
+            <div class="value">Professional — $1 for a 14-day trial, then $50/seat/month or $500/seat/year</div>
           </div>
           <div class="info-item">
             <div class="label">Includes</div>
@@ -255,6 +255,29 @@
           </div>
         </div>
       </div>
+
+      <!-- Billing & Cancellation Section -->
+      <div class="card">
+        <h2>💳 Billing &amp; Cancellation</h2>
+        <p>Your subscription starts with a $1, 14-day trial, then renews at $50/seat/month or $500/seat/year. No lock-in — cancel anytime, and your local license keeps working forever.</p>
+        <p style="margin-top:10px"><button class="copy-btn" onclick="cancelSubscription(this)">Cancel your subscription</button></p>
+        <p id="cancel-msg" style="font-size:13px;color:#94a3b8;margin-top:8px"></p>
+      </div>
+      <script>
+      async function cancelSubscription(btn){
+        var msg = document.getElementById('cancel-msg');
+        btn.disabled = true; btn.textContent = 'Processing...';
+        try {
+          var res = await fetch('/api/v1/billing/cancel', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({tier:'HYPERNEXUS_PROFESSIONAL_LICENSE'})});
+          var data = await res.json().catch(function(){ return {}; });
+          var allowed = data && typeof data.url === 'string' && /^https:\/\/([a-z0-9-]+\.)*(stripe\.com|hypernexus\.site)\//i.test(data.url);
+          if (res.ok && allowed) { window.location.assign(data.url); return; }
+          if (res.ok && data.cancelled) { msg.textContent = 'Your subscription has been cancelled. Your local license keeps working forever.'; return; }
+          msg.textContent = (data && data.error) || 'Cancellation could not be completed right now. Please try again later.';
+        } catch (e) { msg.textContent = 'Cancellation could not be completed right now. Please try again later.'; }
+        btn.disabled = false; btn.textContent = 'Cancel your subscription';
+      }
+      </script>
 
       <!-- Quick Start Section -->
       <div class="card">
