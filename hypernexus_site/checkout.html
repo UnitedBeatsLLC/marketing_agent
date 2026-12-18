@@ -163,13 +163,13 @@
         </div>
 
         <div class="card" id="checkoutCard">
-            <h2>Start Your 14-Day Trial — $1.99</h2>
+            <h2>Start Your 14-Day Trial — $1</h2>
 
             <div class="plan-summary">
-                <h3>Professional License — $1.99 for 14 days, per team</h3>
+                <h3>Professional License — $1 for 14 days, per team</h3>
                 <div>
-                    <span class="price">$1.99</span>
-                    <span class="period">$1.99 today for 14 days, then $5/seat/month from day 15. Cancel anytime.</span>
+                    <span class="price">$1</span>
+                    <span class="period">$1 today for 14 days, then $50/seat/month from day 15 — or $500/seat/year. Cancel anytime.</span>
                 </div>
                 <div class="features">
                     <div class="feature">
@@ -201,18 +201,12 @@
                     <input type="text" id="name" placeholder="Your name" required>
                 </div>
                 <div class="form-group">
-                    <label for="seats">Team Seats (1–5 per team; $1.99 14-day trial, then $5/seat/month)</label>
+                    <label for="seats">Team Seats (1–5 included in the $1 trial, then $50/seat/month)</label>
                     <input type="number" id="seats" min="1" max="5" value="1" required>
-                </div>
-                <div class="form-group" style="background:#27272a;border:1px solid #3f3f46;border-radius:6px;padding:0.75rem">
-                    <label for="founding" style="display:flex;align-items:flex-start;gap:0.625rem;margin-bottom:0;cursor:pointer;color:#e4e4e7;line-height:1.4">
-                        <input type="checkbox" id="founding" style="width:auto;padding:0;margin-top:0.2rem;accent-color:#22c55e">
-                        <span>Founding teams: $200 one-time, non-refundable — locks $5/seat/month for 12 months.</span>
-                    </label>
                 </div>
                 <div class="error" id="errorMsg"></div>
                 <button type="submit" class="btn btn-primary" id="submitBtn">
-                    Start Your 14-Day Trial — $1.99
+                    Start Your 14-Day Trial — $1
                 </button>
             </form>
 
@@ -228,7 +222,7 @@
         </div>
 
         <div class="footer">
-            <p>$1.99 today for 14 days, then $5/seat/month from day 15. Cancel anytime.</p>
+            <p>$1 today for 14 days, then $50/seat/month from day 15 — or $500/seat/year. Cancel anytime.</p>
             <p style="margin-top: 0.5rem;">
                 <a href="/terms">Terms</a> · <a href="/privacy">Privacy</a>
             </p>
@@ -241,16 +235,12 @@
             const parsedSeats = Math.min(5, Math.max(1, parseInt(urlParams.get('seats'), 10) || 1));
             document.getElementById('seats').value = String(parsedSeats);
         }
-        if (urlParams.get('founding') === '1' || urlParams.get('founding') === 'true' || urlParams.get('plan') === 'founding') {
-            document.getElementById('founding').checked = true;
-        }
-
         document.getElementById('checkout-form').addEventListener('submit', async (e) => {
             e.preventDefault();
             const email = document.getElementById('email').value;
             const name = document.getElementById('name').value;
             const seats = Math.min(5, Math.max(1, parseInt(document.getElementById('seats').value, 10) || 1));
-            const founding = document.getElementById('founding').checked;
+            const founding = false;
             const submitBtn = document.getElementById('submitBtn');
             const errorEl = document.getElementById('errorMsg');
 
@@ -264,9 +254,9 @@
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
                         tier: 'HYPERNEXUS_PROFESSIONAL_LICENSE',
-                        plan: founding ? 'founding' : 'trial',
+                        plan: 'trial',
                         seats: seats,
-                        founding: founding,
+                        founding: false,
                         email: email,
                         name: name,
                         success_url: 'https://hypernexus.site/success.html',
@@ -290,7 +280,7 @@
             }
 
             submitBtn.disabled = false;
-            submitBtn.textContent = 'Start Your 14-Day Trial — $1.99';
+            submitBtn.textContent = 'Start Your 14-Day Trial — $1';
         });
 
         // Check for success parameter
